@@ -1,36 +1,18 @@
-import {App, PluginSettingTab, Setting} from "obsidian";
-import MyPlugin from "./main";
-
-export interface MyPluginSettings {
-	mySetting: string;
+export interface StudySettings {
+	focusLevel: string;
+	// Zen mode customization
+	zenEmphasisStyle: 'highlight' | 'text-only' | 'underline' | 'glow';
+	zenHighlightColor: string; // hex color
+	zenEmphasisScope: 'line' | 'block' | 'block-with-header';
+	zenDimIntensity: number; // 0-1, how much to dim inactive text
+	zenTransitionSpeed: number; // milliseconds
 }
 
-export const DEFAULT_SETTINGS: MyPluginSettings = {
-	mySetting: 'default'
-}
-
-export class SampleSettingTab extends PluginSettingTab {
-	plugin: MyPlugin;
-
-	constructor(app: App, plugin: MyPlugin) {
-		super(app, plugin);
-		this.plugin = plugin;
-	}
-
-	display(): void {
-		const {containerEl} = this;
-
-		containerEl.empty();
-
-		new Setting(containerEl)
-			.setName('Settings #1')
-			.setDesc('It\'s a secret')
-			.addText(text => text
-				.setPlaceholder('Enter your secret')
-				.setValue(this.plugin.settings.mySetting)
-				.onChange(async (value) => {
-					this.plugin.settings.mySetting = value;
-					await this.plugin.saveSettings();
-				}));
-	}
-}
+export const DEFAULT_SETTINGS: StudySettings = {
+	focusLevel: '2',
+	zenEmphasisStyle: 'highlight',
+	zenHighlightColor: '#ffff64', // yellow
+	zenEmphasisScope: 'line',
+	zenDimIntensity: 0.3,
+	zenTransitionSpeed: 200
+};

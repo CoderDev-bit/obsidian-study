@@ -6,3 +6,33 @@ available in the app when your plugin is enabled.
 If your plugin does not need CSS, delete this file.
 
 */
+
+
+/* LEVEL 1: Hides only Sidebars */
+body.focus-level-1 .mod-left-split, 
+body.focus-level-1 .mod-right-split {
+    display: none !important;
+}
+
+/* LEVEL 2: Deep Focus (Hides Sidebars, Side Ribbons, and Top Header) */
+body.focus-level-2 .mod-left-split, 
+body.focus-level-2 .mod-right-split,
+body.focus-level-2 .side-dock-ribbon,
+body.focus-level-2 .status-bar,
+body.focus-level-2 .workspace-header,
+body.focus-level-2 .tab-header-container {
+    display: none !important;
+}
+
+/* LEVEL 3: Zen Mode (Level 2 + Dynamic Text Styling) */
+body.focus-level-3 .mod-left-split, 
+body.focus-level-3 .mod-right-split,
+body.focus-level-3 .side-dock-ribbon,
+body.focus-level-3 .status-bar,
+body.focus-level-3 .workspace-header,
+body.focus-level-3 .tab-header-container {
+    display: none !important;
+}
+
+/* Note: Text dimming and emphasis styles are dynamically generated 
+   in zenMode.ts based on user settings */
