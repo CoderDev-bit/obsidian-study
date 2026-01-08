@@ -1,0 +1,11 @@
+{
+	"id": "obsidian-study",
+	"name": "Obsidian Study",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "A productivity suite for students: SRS, Timer, and Focus Mode.",
+	"author": "Shivam Patel",
+	"authorUrl": "https://github.com/CoderDev-bit",
+	"fundingUrl": "https://github.com/CoderDev-bit",
+	"isDesktopOnly": false
+}
